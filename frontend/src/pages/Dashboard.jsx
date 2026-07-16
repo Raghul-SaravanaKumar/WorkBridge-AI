@@ -101,7 +101,14 @@ const Dashboard = () => {
               {myJobs.map((job) => (
                 <div key={job.id} style={styles.jobCard} className="glass-panel">
                   <div style={styles.cardHeader}>
-                    <h3 style={styles.jobTitle}>{job.title}</h3>
+                    <div>
+                      <h3 style={styles.jobTitle}>{job.title}</h3>
+                      {job.status === 'HIRED' && (
+                        <span style={{...styles.matchTag, backgroundColor: 'rgba(20, 184, 166, 0.15)', color: '#14b8a6', marginLeft: '0px', marginTop: '4px', display: 'inline-block'}}>
+                          Hired: {job.hiredWorkerName}
+                        </span>
+                      )}
+                    </div>
                     <button 
                       onClick={() => handleDeleteJob(job.id)} 
                       style={styles.deleteBtn}
@@ -128,14 +135,16 @@ const Dashboard = () => {
                     </div>
                   </div>
 
-                  <button 
-                    onClick={() => navigate(`/recommend/${job.id}`)} 
-                    className="btn-primary" 
-                    style={{ width: '100%', marginTop: '20px' }}
-                  >
-                    <span>View Matches</span>
-                    <ArrowRight size={16} />
-                  </button>
+                  {job.status !== 'HIRED' && (
+                    <button 
+                      onClick={() => navigate(`/recommend/${job.id}`)} 
+                      className="btn-primary" 
+                      style={{ width: '100%', marginTop: '20px' }}
+                    >
+                      <span>View Matches</span>
+                      <ArrowRight size={16} />
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
@@ -224,9 +233,12 @@ const Dashboard = () => {
                       <div style={styles.cardHeader}>
                         <div>
                           <h3 style={styles.jobTitle}>{job.title}</h3>
-                          <span style={styles.posterEmail}>Posted by: {job.customerId}</span>
+                          <span style={styles.posterEmail}>Posted by: {job.customerName || job.customerId}</span>
                         </div>
-                        {isSkillMatch && (
+                        {job.status === 'HIRED' && job.hiredWorkerEmail === myProfile?.email && (
+                           <span style={{...styles.matchTag, backgroundColor: 'rgba(20, 184, 166, 0.15)', color: '#14b8a6'}}>You were hired!</span>
+                        )}
+                        {job.status === 'OPEN' && isSkillMatch && (
                           <span style={styles.matchTag}>Skill Match</span>
                         )}
                       </div>

@@ -28,8 +28,8 @@ const Register = () => {
       email,
       password,
       role,
+      name,
       ...(role === 'WORKER' && {
-        name,
         skill,
         experience: Number(experience),
         location,
@@ -93,23 +93,21 @@ const Register = () => {
         </div>
 
         <form onSubmit={handleSubmit}>
-          {role === 'WORKER' && (
-            <div className="form-group">
-              <label className="form-label">Full Name</label>
-              <div style={styles.inputWrapper}>
-                <User style={styles.inputIcon} size={18} />
-                <input 
-                  type="text" 
-                  className="form-control" 
-                  placeholder="Kumar S" 
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required 
-                  style={styles.input}
-                />
-              </div>
+          <div className="form-group">
+            <label className="form-label">Full Name</label>
+            <div style={styles.inputWrapper}>
+              <User style={styles.inputIcon} size={18} />
+              <input 
+                type="text" 
+                className="form-control" 
+                placeholder={role === 'CUSTOMER' ? "John Doe" : "Kumar S"} 
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required 
+                style={styles.input}
+              />
             </div>
-          )}
+          </div>
 
           <div className="form-group">
             <label className="form-label">Email Address</label>

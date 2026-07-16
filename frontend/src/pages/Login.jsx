@@ -17,11 +17,12 @@ const Login = () => {
 
     try {
       const response = await API.post('/auth/login', { email, password });
-      const { token, role, email: resEmail } = response.data;
+      const { token, role, email: resEmail, name: resName } = response.data;
       
       localStorage.setItem('token', token);
       localStorage.setItem('role', role);
       localStorage.setItem('email', resEmail);
+      if (resName) localStorage.setItem('name', resName);
       
       navigate('/dashboard');
     } catch (err) {

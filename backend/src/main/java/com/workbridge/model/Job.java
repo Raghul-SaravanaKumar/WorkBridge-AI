@@ -8,11 +8,16 @@ public class Job {
     @Id
     private String id;
     private String customerId; // link to user/customer
+    private String customerName; // Name of the customer
     private String title;
     private String requiredSkill;
     private double budget;
     private String location;
     private String description;
+    
+    private String status = "OPEN"; // "OPEN" or "HIRED"
+    private String hiredWorkerName;
+    private String hiredWorkerEmail;
 
     public Job() {}
 
@@ -79,5 +84,37 @@ public class Job {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getHiredWorkerName() {
+        return hiredWorkerName;
+    }
+
+    public void setHiredWorkerName(String hiredWorkerName) {
+        this.hiredWorkerName = hiredWorkerName;
+    }
+
+    public String getHiredWorkerEmail() {
+        return hiredWorkerEmail;
+    }
+
+    public void setHiredWorkerEmail(String hiredWorkerEmail) {
+        this.hiredWorkerEmail = hiredWorkerEmail;
     }
 }

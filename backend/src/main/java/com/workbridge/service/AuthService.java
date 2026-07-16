@@ -32,6 +32,7 @@ public class AuthService {
         String email = (String) request.get("email");
         String password = (String) request.get("password");
         String role = (String) request.get("role"); // "CUSTOMER" or "WORKER"
+        String name = (String) request.getOrDefault("name", role.equalsIgnoreCase("CUSTOMER") ? "Customer" : "Worker");
 
         Map<String, Object> response = new HashMap<>();
 
@@ -42,12 +43,11 @@ public class AuthService {
         }
 
         // Create User
-        User user = new User(email, passwordEncoder.encode(password), role);
+        User user = new User(email, passwordEncoder.encode(password), role, name);
         userRepository.save(user);
 
         // If Worker, create default profile
         if ("WORKER".equalsIgnoreCase(role)) {
-            String name = (String) request.getOrDefault("name", "Worker");
             String skill = (String) request.getOrDefault("skill", "");
             int experience = ((Number) request.getOrDefault("experience", 0)).intValue();
             String location = (String) request.getOrDefault("location", "");
@@ -87,6 +87,7 @@ public class AuthService {
         response.put("role", user.getRole());
         response.put("email", user.getEmail());
         response.put("id", user.getId());
+        response.put("name", user.getName());
         return response;
     }
 }

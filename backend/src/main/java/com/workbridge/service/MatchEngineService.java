@@ -18,6 +18,7 @@ public class MatchEngineService {
     public static class MatchResult {
         private String id;
         private String name;
+        private String email;
         private String skill;
         private int experience;
         private String location;
@@ -27,6 +28,7 @@ public class MatchEngineService {
         public MatchResult(Worker worker, double score) {
             this.id = worker.getId();
             this.name = worker.getName();
+            this.email = worker.getEmail();
             this.skill = worker.getSkill();
             this.experience = worker.getExperience();
             this.location = worker.getLocation();
@@ -37,6 +39,7 @@ public class MatchEngineService {
         // Getters and setters
         public String getId() { return id; }
         public String getName() { return name; }
+        public String getEmail() { return email; }
         public String getSkill() { return skill; }
         public int getExperience() { return experience; }
         public String getLocation() { return location; }

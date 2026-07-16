@@ -10,13 +10,15 @@ public class User {
     private String email;
     private String password;
     private String role; // "CUSTOMER" or "WORKER"
+    private String name; // Name of the user
 
     public User() {}
 
-    public User(String email, String password, String role) {
+    public User(String email, String password, String role, String name) {
         this.email = email;
         this.password = password;
         this.role = role;
+        this.name = name;
     }
 
     public String getId() {
@@ -49,5 +51,13 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }

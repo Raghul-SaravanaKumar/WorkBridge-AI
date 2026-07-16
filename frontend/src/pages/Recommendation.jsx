@@ -38,8 +38,14 @@ const Recommendation = () => {
     }
   };
 
-  const handleHire = (name) => {
-    setHiredWorkerId(name);
+  const handleHire = async (workerName, workerEmail) => {
+    try {
+      await API.post(`/jobs/${jobId}/hire`, { workerName, workerEmail });
+      setHiredWorkerId(workerName);
+      alert(`Successfully hired ${workerName}!`);
+    } catch (err) {
+      alert('Failed to hire worker. Please try again.');
+    }
   };
 
   if (loading) {
@@ -128,7 +134,7 @@ const Recommendation = () => {
                     </div>
 
                     <button 
-                      onClick={() => handleHire(rec.name)} 
+                      onClick={() => handleHire(rec.name, rec.email)} 
                       style={{
                         ...styles.hireBtn,
                         ...(isHired ? styles.hiredBtn : {})
