@@ -226,6 +226,15 @@ const Dashboard = () => {
           {/* Right Column: Available Jobs */}
           <div style={{ flex: 2 }}>
             <h2 style={styles.sectionHeader}>Available Job Postings</h2>
+            {allJobs.filter(j => j.status === 'HIRED' && myProfile && j.hiredWorkerEmail === myProfile.email).length > 0 && (
+              <div style={{ backgroundColor: 'rgba(20, 184, 166, 0.15)', padding: '20px', borderRadius: '8px', border: '1px solid #14b8a6', marginBottom: '24px' }}>
+                <h3 style={{ color: '#14b8a6', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Award size={24} /> Congratulations!
+                </h3>
+                <p style={{ color: 'var(--color-text-primary)' }}>You have been hired for one or more jobs. Check the list below for details.</p>
+              </div>
+            )}
+
             {allJobs.length === 0 ? (
               <div style={styles.emptyState} className="glass-panel">
                 <Briefcase size={40} color="var(--color-text-muted)" style={{ marginBottom: '16px' }} />
@@ -250,7 +259,10 @@ const Dashboard = () => {
                           <span style={styles.posterEmail}>Posted by: {job.customerName || job.customerId}</span>
                         </div>
                         {job.status === 'HIRED' && job.hiredWorkerEmail === myProfile?.email && (
-                           <span style={{...styles.matchTag, backgroundColor: 'rgba(20, 184, 166, 0.15)', color: '#14b8a6'}}>You were hired!</span>
+                           <span style={{...styles.matchTag, backgroundColor: 'rgba(20, 184, 166, 0.15)', color: '#14b8a6'}}>🎉 You were hired!</span>
+                        )}
+                        {job.status === 'HIRED' && job.hiredWorkerEmail !== myProfile?.email && (
+                           <span style={{...styles.matchTag, backgroundColor: 'rgba(255, 255, 255, 0.05)', color: 'var(--color-text-muted)'}}>Position Filled</span>
                         )}
                         {job.status === 'OPEN' && isSkillMatch && (
                           <span style={styles.matchTag}>Skill Match</span>
