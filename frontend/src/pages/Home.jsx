@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ShieldCheck, Zap, Star, MapPin } from 'lucide-react';
 
 const Home = () => {
+  const token = localStorage.getItem('token');
+
   return (
     <div style={styles.page} className="animate-fade-in">
       {/* Hero Section */}
@@ -15,8 +17,14 @@ const Home = () => {
           WorkBridge is an intelligent match engine that evaluates skill, location, experience, and budget compatibility to find the perfect professional for your job.
         </p>
         <div style={styles.ctaGroup}>
-          <Link to="/register" className="btn-primary" style={{ padding: '14px 32px', fontSize: '1rem' }}>Get Started</Link>
-          <Link to="/login" className="btn-secondary" style={{ padding: '14px 32px', fontSize: '1rem' }}>Sign In</Link>
+          {token ? (
+            <Link to="/dashboard" className="btn-primary" style={{ padding: '14px 32px', fontSize: '1rem' }}>Go to Dashboard</Link>
+          ) : (
+            <>
+              <Link to="/register" className="btn-primary" style={{ padding: '14px 32px', fontSize: '1rem' }}>Get Started</Link>
+              <Link to="/login" className="btn-secondary" style={{ padding: '14px 32px', fontSize: '1rem' }}>Sign In</Link>
+            </>
+          )}
         </div>
       </section>
 

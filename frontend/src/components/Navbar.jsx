@@ -1,19 +1,10 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Briefcase, LogOut, User, LayoutDashboard, PlusCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Briefcase, User, LayoutDashboard, PlusCircle } from 'lucide-react';
 
 const Navbar = () => {
-  const navigate = useNavigate();
   const token = localStorage.getItem('token');
   const role = localStorage.getItem('role');
-  const email = localStorage.getItem('email');
-
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('role');
-    localStorage.removeItem('email');
-    navigate('/login');
-  };
 
   return (
     <nav style={styles.nav} className="glass-panel">
@@ -45,13 +36,6 @@ const Navbar = () => {
                 </Link>
               )}
 
-              <div style={styles.userSection}>
-                <span style={styles.userEmail}>{email}</span>
-                <button onClick={handleLogout} style={styles.logoutBtn}>
-                  <LogOut size={16} />
-                  <span>Logout</span>
-                </button>
-              </div>
             </>
           ) : (
             <>

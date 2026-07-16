@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import API from '../services/api';
-import { Plus, Trash2, ArrowRight, Briefcase, MapPin, Award, DollarSign, FileText } from 'lucide-react';
+import { Plus, Trash2, ArrowRight, Briefcase, MapPin, Award, DollarSign, FileText, LogOut } from 'lucide-react';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -13,6 +13,14 @@ const Dashboard = () => {
   const [myProfile, setMyProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    localStorage.removeItem('email');
+    localStorage.removeItem('name');
+    navigate('/login');
+  };
 
   useEffect(() => {
     fetchDashboardData();
@@ -70,12 +78,18 @@ const Dashboard = () => {
           <h1 style={styles.welcomeTitle}>Dashboard</h1>
           <p style={styles.welcomeSub}>Signed in as: <strong style={{ color: 'var(--color-primary)' }}>{email}</strong> ({role})</p>
         </div>
-        {role === 'CUSTOMER' && (
-          <Link to="/post-job" className="btn-primary">
-            <Plus size={18} />
-            <span>Post New Job</span>
-          </Link>
-        )}
+        <div style={{ display: 'flex', gap: '12px' }}>
+          {role === 'CUSTOMER' && (
+            <Link to="/post-job" className="btn-primary">
+              <Plus size={18} />
+              <span>Post New Job</span>
+            </Link>
+          )}
+          <button onClick={handleLogout} className="btn-secondary" style={{ padding: '10px 16px' }}>
+            <LogOut size={18} />
+            <span>Log out</span>
+          </button>
+        </div>
       </div>
 
       {error && <div style={styles.errorAlert}>{error}</div>}
